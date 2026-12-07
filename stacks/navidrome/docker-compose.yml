@@ -13,6 +13,7 @@ services:
     volumes:
       - "${HOST_VOLUME_ROOT}/${NAVIDROME_ROOT:-navidrome}/data:/data"
       - "${NAVIDROME_MUSIC}:/music:ro"
+      - "${AURRAL_MUSIC}:/aurral:ro"
     networks:
       - shared_net
 
