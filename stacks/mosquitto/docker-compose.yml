@@ -1,0 +1,14 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:latest
+    container_name: mosquitto
+    user: "1000:1000"
+    ports:
+      - "1883:1883"
+    environment:
+      - TZ=Europe/Athens
+    volumes:
+      - /opt/docker/mosquitto/data:/mosquitto
+    stdin_open: true  # Keeps the standard input open (replaces -i)
+    tty: true         # Allocates a pseudo-TTY (replaces -t)
+    restart: unless-stopped
